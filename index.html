@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem Solving through Programming - CSE103 Unit 3 Assessment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="loginSection" class="section active">
+        <div class="container">
+            <div class="login-card card">
+                <div class="card__body">
+                    <div class="login-header">
+                        <h1>Problem Solving through Programming</h1>
+                        <h2>CSE103 - Unit 3 Assessment</h2>
+                        <p class="subtitle">Arrays, Searching, Sorting & String Functions</p>
+                    </div>
+                    
+                    <div class="quiz-info">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-icon">📝</div>
+                                <div>
+                                    <h3>30</h3>
+                                    <p>Total Questions</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">⏱️</div>
+                                <div>
+                                    <h3>45</h3>
+                                    <p>Minutes</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">🎯</div>
+                                <div>
+                                    <h3>4</h3>
+                                    <p>Topics Covered</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="topics-covered">
+                        <h3>Topics Covered:</h3>
+                        <div class="topics-list">
+                            <span class="topic-badge">Arrays</span>
+                            <span class="topic-badge">Searching Algorithms</span>
+                            <span class="topic-badge">Sorting Algorithms</span>
+                            <span class="topic-badge">String Functions</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studentName" class="form-label">Student Name *</label>
+                        <input type="text" id="studentName" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="features-list">
+                        <h3>Assessment Features:</h3>
+                        <ul>
+                            <li>✨ Randomized Questions</li>
+                            <li>🔄 Shuffled Answer Options</li>
+                            <li>📊 Detailed Performance Analysis</li>
+                            <li>📈 Progress Tracking</li>
+                        </ul>
+                    </div>
+                    
+                    <button id="startQuizBtn" class="btn btn--primary btn--lg btn--full-width">
+                        Start Assessment
+                    </button>
+                    
+                    <div class="instagram-promo">
+                        <p>Follow for more programming content: <strong>@karthkshenoy_1132</strong> 📸</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quizSection" class="section">
+        <div class="quiz-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="student-info">
+                        <h2>CSE103 Unit 3 Assessment</h2>
+                        <p id="studentNameDisplay">Student: </p>
+                    </div>
+                    <div class="timer-container">
+                        <div class="timer" id="timer">
+                            <span class="timer-label">Time Remaining</span>
+                            <span class="timer-display" id="timerDisplay">45:00</span>
+                        </div>
+                    </div>
+                    <div class="question-counter">
+                        <span id="currentQuestion">1</span> / <span id="totalQuestions">30</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="quiz-content">
+                <div class="question-card card">
+                    <div class="card__body">
+                        <div class="question-text" id="questionText">
+                            <!-- Question will be inserted here -->
+                        </div>
+                        <div class="options-container" id="optionsContainer">
+                            <!-- Options will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quiz-navigation">
+                    <button id="prevBtn" class="btn btn--secondary">← Previous</button>
+                    <button id="nextBtn" class="btn btn--primary">Next →</button>
+                    <button id="submitQuizBtn" class="btn btn--primary hidden">Submit Assessment</button>
+                </div>
+
+                <div class="question-navigator">
+                    <h3>Question Navigator</h3>
+                    <div class="navigator-grid" id="navigatorGrid">
+                        <!-- Question numbers will be inserted here -->
+                    </div>
+                    <div class="navigator-legend">
+                        <div class="legend-item">
+                            <div class="legend-indicator answered"></div>
+                            <span>Answered</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-indicator current"></div>
+                            <span>Current</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-indicator unanswered"></div>
+                            <span>Unanswered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Section -->
+    <div id="reviewSection" class="section">
+        <div class="container">
+            <div class="review-header">
+                <h1>Assessment Complete!</h1>
+                <p>Review your performance summary</p>
+            </div>
+
+            <div class="performance-summary">
+                <div class="summary-cards">
+                    <div class="summary-card card">
+                        <div class="card__body">
+                            <div class="summary-icon correct">✓</div>
+                            <h3 id="correctCount">0</h3>
+                            <p>Correct Answers</p>
+                        </div>
+                    </div>
+                    <div class="summary-card card">
+                        <div class="card__body">
+                            <div class="summary-icon wrong">✗</div>
+                            <h3 id="wrongCount">0</h3>
+                            <p>Wrong Answers</p>
+                        </div>
+                    </div>
+                    <div class="summary-card card">
+                        <div class="card__body">
+                            <div class="summary-icon unanswered">—</div>
+                            <h3 id="unansweredCount">0</h3>
+                            <p>Unanswered</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="score-display">
+                    <div class="score-circle">
+                        <div class="circle-progress" id="scoreCircle">
+                            <span class="score-percentage" id="scorePercentage">0%</span>
+                        </div>
+                    </div>
+                    <h2>Your Score</h2>
+                </div>
+            </div>
+
+            <div class="review-actions">
+                <button id="viewResultsBtn" class="btn btn--primary btn--lg">View Detailed Results</button>
+                <button id="retakeQuizBtn" class="btn btn--secondary btn--lg">Retake Assessment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="resultsSection" class="section">
+        <div class="container">
+            <div class="results-header">
+                <h1>Detailed Results</h1>
+                <p id="resultsStudentName">Student: </p>
+            </div>
+
+            <div class="results-overview">
+                <div class="results-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Final Score</span>
+                        <span class="metric-value" id="finalScore">0%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Time Taken</span>
+                        <span class="metric-value" id="timeTaken">0:00</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Accuracy</span>
+                        <span class="metric-value" id="accuracy">0%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Completion</span>
+                        <span class="metric-value" id="completion">0%</span>
+                    </div>
+                </div>
+
+                <div class="score-breakdown">
+                    <h3>Topic-wise Performance</h3>
+                    <div class="topic-performance" id="topicPerformance">
+                        <!-- Topic performance will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="detailed-review">
+                <h3>Question-by-Question Review</h3>
+                <div class="questions-review" id="questionsReview">
+                    <!-- Detailed question review will be inserted here -->
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button id="downloadResultsBtn" class="btn btn--primary">📥 Download Results</button>
+                <button id="newAttemptBtn" class="btn btn--secondary">🔄 New Attempt</button>
+                <button id="backToReviewBtn" class="btn btn--outline">← Back to Summary</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-overlay">
+            <div class="modal-content card">
+                <div class="card__body">
+                    <h3 id="modalTitle">Confirm Action</h3>
+                    <p id="modalMessage">Are you sure you want to proceed?</p>
+                    <div class="modal-actions">
+                        <button id="modalConfirm" class="btn btn--primary">Confirm</button>
+                        <button id="modalCancel" class="btn btn--secondary">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timer Warning Modal -->
+    <div id="timerWarning" class="modal hidden">
+        <div class="modal-overlay">
+            <div class="modal-content card">
+                <div class="card__body">
+                    <h3>⚠️ Time Warning</h3>
+                    <p>You have less than 5 minutes remaining!</p>
+                    <div class="modal-actions">
+                        <button id="continueBtn" class="btn btn--primary">Continue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
